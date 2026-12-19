@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All work · Workspace</title>
+  <meta name="description" content="Production work tracker: what needs attention, what is happening across clients, and what to work on next.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2323211c'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-style='italic' font-size='20' text-anchor='middle' fill='%23f4f1e6'%3EW%3C/text%3E%3C/svg%3E">
+  <script>
+    // Set the theme before first paint to avoid a flash.
+    try {
+      var t = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = t;
+    } catch (e) { document.documentElement.dataset.theme = "light"; }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="preview-bar" id="preview-bar" role="group" aria-label="Demo data preview controls (not part of the product)"></div>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+      <div class="brand">Workspace</div>
+      <nav aria-label="Primary">
+        <p class="nav-label">Production</p>
+        <button class="nav-link" id="nav-all" type="button">All work</button>
+        <p class="nav-label">Clients</p>
+        <div id="client-links"></div>
+      </nav>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <div class="content">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"></button>
+        <nav class="crumbs" aria-label="Breadcrumb"><span>Production</span><span aria-hidden="true">/</span><strong>All work</strong></nav>
+        <div class="topbar-right">
+          <span class="today-chip" id="today-chip"></span>
+          <button class="icon-btn" id="bell" type="button"></button>
+          <button class="icon-btn" id="theme-btn" type="button"></button>
+        </div>
+      </header>
+
+      <main class="main" id="main" tabindex="-1">
+        <header class="page-head">
+          <p class="eyebrow">Production</p>
+          <h1>All work</h1>
+          <p class="subtitle" id="subtitle" aria-live="polite"></p>
+        </header>
+
+        <div id="state-root"></div>
+
+        <div id="dashboard" hidden>
+          <section class="summary" id="summary" aria-label="Summary"></section>
+
+          <div class="grid-2">
+            <section class="panel attention" id="attention" aria-labelledby="attn-title"></section>
+            <section class="panel clients" id="clients" aria-labelledby="clients-title"></section>
+          </div>
+
+          <section class="queue" id="queue" aria-labelledby="queue-title">
+            <div class="section-head">
+              <h2 id="queue-title">Work queue</h2>
+              <p class="section-sub" id="queue-sub"></p>
+            </div>
+
+            <form class="toolbar" id="toolbar" role="search" aria-label="Filter work">
+              <div class="toolbar-top">
+                <label class="search">
+                  <span class="sr-only">Search jobs by title, client, brand, owner or type</span>
+                  <span class="search-icon" id="search-icon"></span>
+                  <input id="f-search" type="search" placeholder="Search title, client, brand, owner or type" autocomplete="off" spellcheck="false">
+                </label>
+                <button class="btn filters-toggle" id="filters-toggle" type="button" aria-expanded="false" aria-controls="filter-selects"><span id="filters-toggle-icon"></span>Filters<span class="count" id="filters-count" hidden></span></button>
+                <button class="btn btn-ghost" id="clear-filters" type="button" hidden>Clear filters</button>
+              </div>
+              <div class="filter-selects" id="filter-selects">
+                <label class="field"><span>Client</span><select id="f-client"></select></label>
+                <label class="field"><span>Status</span><select id="f-status"></select></label>
+                <label class="field"><span>Priority</span><select id="f-priority"></select></label>
+                <label class="field"><span>Owner</span><select id="f-owner"></select></label>
+                <label class="field"><span>Type</span><select id="f-type"></select></label>
+                <label class="field"><span>Due</span><select id="f-due"></select></label>
+                <label class="field"><span>Sort by</span><select id="f-sort"></select></label>
+              </div>
+            </form>
+
+            <div id="queue-results" aria-live="polite"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="drawer" id="drawer" aria-labelledby="drawer-title"></dialog>
+
+  <noscript><p class="noscript">This page needs JavaScript to load the work data.</p></noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
